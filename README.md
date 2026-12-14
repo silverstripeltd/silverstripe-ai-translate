@@ -28,7 +28,8 @@ Then run `composer install` followed by `vendor/bin/sake dev/build flush=1` to r
 
 ### Prerequisites
 
-- Silverstripe CMS 6
+- PHP 8.3+
+- Silverstripe CMS 6.2+
 - [Fluent](https://github.com/tractorcow-farm/silverstripe-fluent) configured with at least one non-default locale
 - A valid API key for one of the supported AI providers (Gemini, OpenAI, or Anthropic)
 
