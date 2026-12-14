@@ -6,7 +6,7 @@
   "private": true,
   "packageManager": "yarn@4.18.0",
   "engines": {
-    "node": "^18.x"
+    "node": "^24.x"
   },
   "scripts": {
     "build": "yarn && rm -rf client/dist && NODE_ENV=production webpack --mode production --bail --progress",
@@ -44,5 +44,10 @@
   },
   "browserslist": [
     "defaults"
-  ]
+  ],
+  "resolutions": {
+    "markdown-it": "^14.3.3",
+    "npm": "^12.2.3",
+    "tar": "^8.1.8"
+  }
 }
