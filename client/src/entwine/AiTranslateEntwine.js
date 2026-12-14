@@ -11,6 +11,7 @@ import {
   consumePendingAiTranslateToast,
   storePendingAiTranslateToast,
 } from '../toasts/aiTranslatePendingToast';
+import { reloadCmsWindow } from './reloadCmsWindow';
 
 const jQuery = window.jQuery || window.$;
 const AI_TRANSLATE_RECORD_CLASS_FIELD = 'AiTranslateRecordClass';
@@ -310,7 +311,7 @@ export const registerEntwine = (jQueryInstance = null) => {
         const storedToast = storePendingAiTranslateToast(toast);
 
         try {
-          window.location.reload();
+          reloadCmsWindow();
         } catch (error) {
           if (storedToast) {
             clearPendingAiTranslateToast();

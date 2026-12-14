@@ -4,6 +4,7 @@ import { act } from '@testing-library/react';
 import { createRoot } from 'react-dom/client';
 import { loadComponent } from 'lib/Injector';
 import { registerEntwine } from '../../src/entwine/AiTranslateEntwine';
+import { reloadCmsWindow } from '../../src/entwine/reloadCmsWindow';
 
 jest.mock('react-dom/client', () => ({
   createRoot: jest.fn(),
@@ -12,6 +13,10 @@ jest.mock('react-dom/client', () => ({
 jest.mock('lib/Injector', () => ({
   loadComponent: jest.fn(),
 }), { virtual: true });
+
+jest.mock('../../src/entwine/reloadCmsWindow', () => ({
+  reloadCmsWindow: jest.fn(),
+}));
 
 const normaliseSelector = (selector) => (
   selector.startsWith('> ')
@@ -151,12 +156,7 @@ beforeEach(() => {
   window.sessionStorage.clear();
   createRoot.mockReset();
   loadComponent.mockReset();
-  const originalLocation = window.location;
-  delete window.location;
-  window.location = {
-    ...originalLocation,
-    reload: jest.fn(),
-  };
+  reloadCmsWindow.mockReset();
 });
 
 test('toolbar entwine inserts a translate placeholder before ai-metadata and renders the action button', () => {
@@ -319,7 +319,7 @@ test('action entwine stores apply toasts for reload and replays them on the next
       message: 'Some translations could not be applied',
     })
   );
-  expect(window.location.reload).toHaveBeenCalled();
+  expect(reloadCmsWindow).toHaveBeenCalled();
 
   actionDefinition.onmatch.call(actionInstance);
 
